@@ -231,6 +231,24 @@ def _build_model(model_name: str, ds: BenchmarkDataset, params: dict[str, Any], 
             task=task_kind,
             seed=seed,
         )
+    if model_name == "1D-ResNet":
+        return DeepTimeSeriesBaseline(
+            arch="resnet1d",
+            epochs=params.get("epochs", 25),
+            batch_size=params.get("batch_size", 64),
+            lr=params.get("lr", 3e-3),
+            task=task_kind,
+            seed=seed,
+        )
+    if model_name == "InceptionTime":
+        return DeepTimeSeriesBaseline(
+            arch="inceptiontime",
+            epochs=params.get("epochs", 25),
+            batch_size=params.get("batch_size", 64),
+            lr=params.get("lr", 3e-3),
+            task=task_kind,
+            seed=seed,
+        )
     raise ValueError(f"Unknown model: {model_name}")
 
 
@@ -264,6 +282,7 @@ def run_benchmark(
     models: list[str],
     n_folds: int = 3,
     n_optuna_trials: int = 0,
+    optuna_timeout_s: float | None = None,
     max_samples: int = 800,
     output_dir: Path = Path("results"),
     fig_dir: Path = Path("paper/figures"),
@@ -334,6 +353,8 @@ def run_benchmark(
                             "ModernTCN",
                             "TimesNet",
                             "iTransformer",
+                            "1D-ResNet",
+                            "InceptionTime",
                         }:
                             p = {
                                 "lr": trial.suggest_float("lr", 8e-4, 2e-2, log=True),
@@ -354,7 +375,7 @@ def run_benchmark(
                         return -sc if _ds.task != "regression" else sc
 
                     study = optuna.create_study(direction="minimize")
-                    study.optimize(_objective, n_trials=n_optuna_trials)
+                    study.optimize(_objective, n_trials=n_optuna_trials, timeout=optuna_timeout_s)
                     best_params = study.best_params
 
                 model = _build_model(m_name, ds, best_params, seed)
@@ -456,10 +477,13 @@ if __name__ == "__main__":
             "ModernTCN",
             "TimesNet",
             "iTransformer",
+            "1D-ResNet",
+            "InceptionTime",
         ],
     )
     parser.add_argument("--folds", type=int, default=3)
     parser.add_argument("--trials", type=int, default=0)
+    parser.add_argument("--timeout", type=float, default=None)
     parser.add_argument("--max-samples", type=int, default=750)
     args = parser.parse_args()
     run_benchmark(
@@ -467,5 +491,6 @@ if __name__ == "__main__":
         models=args.models,
         n_folds=args.folds,
         n_optuna_trials=args.trials,
+        optuna_timeout_s=args.timeout,
         max_samples=args.max_samples,
     )

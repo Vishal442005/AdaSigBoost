@@ -7,6 +7,7 @@ import torch
 
 from adasigboost.decomposition import (
     FilterBankParams,
+    apply_filterbank_mix_np,
     apply_filterbank_np,
     apply_filterbank_torch,
     assign_atom_types,
@@ -55,6 +56,10 @@ def test_filterbank_norm_and_gradient_flow() -> None:
     s_ch_np, s_mix_np = apply_filterbank_np(X_fft_np, params)
     np.testing.assert_allclose(s_ch_np, s_ch.detach().numpy(), atol=1e-10)
     np.testing.assert_allclose(s_mix_np, s_mix.detach().numpy(), atol=1e-10)
+
+    s_mix_fast, ch_e_fast = apply_filterbank_mix_np(X_fft_np, params)
+    np.testing.assert_allclose(s_mix_fast, s_mix_np, atol=1e-10)
+    np.testing.assert_allclose(ch_e_fast, np.mean(s_ch_np * s_ch_np, axis=(-1, -2)), atol=1e-10)
 
     desc = extract_descriptors(s_mix_np, s_ch=s_ch_np)
     assert desc.shape == (N, K, 19)

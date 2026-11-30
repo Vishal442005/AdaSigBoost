@@ -535,8 +535,94 @@ class _iTransformerBackbone(nn.Module):
         return self.head(enc)
 
 
+class _ResNet1DBackbone(nn.Module):
+    """Family E: Classic 1D-ResNet (Wang et al. 2017) with 3 residual conv blocks + GAP."""
+
+    def __init__(self, n_channels: int, n_outputs: int, n_tabular: int = 0, width: int = 48) -> None:
+        super().__init__()
+
+        def _block(in_c: int, out_c: int) -> tuple[nn.Module, nn.Module]:
+            net = nn.Sequential(
+                nn.Conv1d(in_c, out_c, kernel_size=7, padding=3),
+                nn.BatchNorm1d(out_c),
+                nn.ReLU(),
+                nn.Conv1d(out_c, out_c, kernel_size=5, padding=2),
+                nn.BatchNorm1d(out_c),
+                nn.ReLU(),
+                nn.Conv1d(out_c, out_c, kernel_size=3, padding=1),
+                nn.BatchNorm1d(out_c),
+            )
+            skip: nn.Module = (
+                nn.Conv1d(in_c, out_c, kernel_size=1) if in_c != out_c else nn.Identity()
+            )
+            return net, skip
+
+        self.b1, self.s1 = _block(n_channels, width)
+        self.b2, self.s2 = _block(width, width)
+        self.b3, self.s3 = _block(width, width)
+        self.act = nn.ReLU()
+        self.head = nn.Linear(width + n_tabular, n_outputs)
+
+    def forward(self, x: torch.Tensor, z: torch.Tensor | None = None) -> torch.Tensor:
+        h = self.act(self.b1(x) + self.s1(x))
+        h = self.act(self.b2(h) + self.s2(h))
+        h = self.act(self.b3(h) + self.s3(h))
+        pooled = h.mean(dim=-1)
+        if z is not None:
+            pooled = torch.cat([pooled, z], dim=-1)
+        return self.head(pooled)
+
+
+class _InceptionModule(nn.Module):
+    """Multi-scale Inception 1D conv block (Fawaz et al. 2020)."""
+
+    def __init__(self, in_c: int, out_per_branch: int = 12) -> None:
+        super().__init__()
+        bn = max(8, out_per_branch)
+        self.bottleneck = nn.Conv1d(in_c, bn, kernel_size=1)
+        self.c3 = nn.Conv1d(bn, out_per_branch, kernel_size=3, padding=1)
+        self.c9 = nn.Conv1d(bn, out_per_branch, kernel_size=9, padding=4)
+        self.c19 = nn.Conv1d(bn, out_per_branch, kernel_size=19, padding=9)
+        self.mp = nn.Sequential(
+            nn.MaxPool1d(kernel_size=3, stride=1, padding=1),
+            nn.Conv1d(in_c, out_per_branch, kernel_size=1),
+        )
+        self.bn = nn.BatchNorm1d(4 * out_per_branch)
+        self.act = nn.ReLU()
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        b = self.bottleneck(x)
+        out = torch.cat([self.c3(b), self.c9(b), self.c19(b), self.mp(x)], dim=1)
+        return self.act(self.bn(out))
+
+
+class _InceptionTimeBackbone(nn.Module):
+    """Family E: Stacked InceptionTime residual multi-scale CNN encoder."""
+
+    def __init__(self, n_channels: int, n_outputs: int, n_tabular: int = 0, branch_c: int = 12) -> None:
+        super().__init__()
+        width = 4 * branch_c
+        self.m1 = _InceptionModule(n_channels, branch_c)
+        self.m2 = _InceptionModule(width, branch_c)
+        self.m3 = _InceptionModule(width, branch_c)
+        self.skip1 = nn.Conv1d(n_channels, width, kernel_size=1)
+        self.m4 = _InceptionModule(width, branch_c)
+        self.m5 = _InceptionModule(width, branch_c)
+        self.act = nn.ReLU()
+        self.head = nn.Linear(width + n_tabular, n_outputs)
+
+    def forward(self, x: torch.Tensor, z: torch.Tensor | None = None) -> torch.Tensor:
+        h = self.m2(self.m1(x))
+        h = self.act(self.m3(h) + self.skip1(x))
+        h2 = self.act(self.m5(self.m4(h)) + h)
+        pooled = h2.mean(dim=-1)
+        if z is not None:
+            pooled = torch.cat([pooled, z], dim=-1)
+        return self.head(pooled)
+
+
 class DeepTimeSeriesBaseline:
-    """Family E: PyTorch PatchTST, ModernTCN, TimesNet, and iTransformer baselines (CUDA-aware)."""
+    """Family E: PyTorch PatchTST, ModernTCN, TimesNet, iTransformer, 1D-ResNet, InceptionTime (CUDA-aware)."""
 
     def __init__(
         self,
@@ -601,6 +687,10 @@ class DeepTimeSeriesBaseline:
             self.net = _TimesNetBackbone(C, n_out, n_tabular=n_tab)
         elif self.arch == "itransformer":
             self.net = _iTransformerBackbone(C, T, n_out, n_tabular=n_tab)
+        elif self.arch == "resnet1d":
+            self.net = _ResNet1DBackbone(C, n_out, n_tabular=n_tab)
+        elif self.arch == "inceptiontime":
+            self.net = _InceptionTimeBackbone(C, n_out, n_tabular=n_tab)
         else:
             raise ValueError(f"Unknown deep arch: {self.arch}")
         self.net = self.net.to(self.device)

@@ -16,7 +16,6 @@ from benchmarks.ood_stress import run_ood_stress_suite
 from benchmarks.run_ablations import run_ablation_suite
 from benchmarks.run_benchmark import run_benchmark
 from benchmarks.run_synthetic_suite import run_synthetic_suite
-from paper.scripts.generate_tables import main as generate_tables
 
 
 def main() -> None:
@@ -65,6 +64,8 @@ def main() -> None:
             "ModernTCN",
             "TimesNet",
             "iTransformer",
+            "1D-ResNet",
+            "InceptionTime",
         ],
         n_folds=3,
         n_optuna_trials=0,
@@ -78,20 +79,22 @@ def main() -> None:
     run_low_data_curve()
     run_ood_stress_suite()
 
-    print("=== Step 5: Auto-Generating Paper LaTeX Tables ===", flush=True)
-    generate_tables()
-
-    print("=== Step 6: Compiling Paper PDF ===", flush=True)
     paper_dir = Path("paper")
-    subprocess.run(["pdflatex", "-interaction=nonstopmode", "main.tex"], cwd=paper_dir, check=True)
-    subprocess.run(["bibtex", "main"], cwd=paper_dir, check=True)
-    for _ in range(2):
-        subprocess.run(
-            ["pdflatex", "-interaction=nonstopmode", "main.tex"],
-            cwd=paper_dir,
-            check=True,
-        )
-    print("Reproducibility pipeline complete! Output: paper/main.pdf", flush=True)
+    if (paper_dir / "scripts" / "generate_tables.py").exists() and (paper_dir / "main.tex").exists():
+        from paper.scripts.generate_tables import main as generate_tables
+
+        print("=== Step 5: Auto-Generating Local Paper LaTeX Tables ===", flush=True)
+        generate_tables()
+        print("=== Step 6: Compiling Local Paper PDF ===", flush=True)
+        subprocess.run(["pdflatex", "-interaction=nonstopmode", "main.tex"], cwd=paper_dir, check=True)
+        subprocess.run(["bibtex", "main"], cwd=paper_dir, check=True)
+        for _ in range(2):
+            subprocess.run(
+                ["pdflatex", "-interaction=nonstopmode", "main.tex"],
+                cwd=paper_dir,
+                check=True,
+            )
+    print("Reproducibility pipeline complete! Results saved under results/ and assets/.", flush=True)
 
 
 if __name__ == "__main__":

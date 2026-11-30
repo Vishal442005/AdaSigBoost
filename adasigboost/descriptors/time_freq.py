@@ -50,8 +50,9 @@ def extract_descriptors(
     s_ch: np.ndarray | None = None,
     raw_energy: np.ndarray | None = None,
     eps: float = 1e-8,
+    ch_energy: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Extract d_Φ = 16 invariant descriptors per (sample, mode).
+    """Extract d_Φ = 19 invariant descriptors per (sample, mode).
 
     Parameters
     ----------
@@ -101,7 +102,8 @@ def extract_descriptors(
 
     out[:, :, 4] = env_mean
     out[:, :, 5] = env_std
-    out[:, :, 6] = np.percentile(env, 90.0, axis=-1)
+    q_idx = min(T - 1, int(round(0.9 * (T - 1)))) if T > 0 else 0
+    out[:, :, 6] = np.partition(env, q_idx, axis=-1)[:, :, q_idx] if T > 0 else 0.0
     out[:, :, 7] = np.max(env, axis=-1)
     out[:, :, 8] = np.mean(z_env**4, axis=-1) - 3.0
     out[:, :, 9] = np.mean(z_env**3, axis=-1)
@@ -156,9 +158,11 @@ def extract_descriptors(
         out[:, :, 17] = 1.0
 
     # 18. Cross-channel coherence
-    if s_ch is not None and s_ch.shape[2] > 1:
-        ch_energy = np.mean(np.mean(s_ch * s_ch, axis=-1), axis=-1)  # (N, K)
+    if ch_energy is not None:
         out[:, :, 18] = energy / (ch_energy + eps)
+    elif s_ch is not None and s_ch.shape[2] > 1:
+        ch_e = np.mean(np.mean(s_ch * s_ch, axis=-1), axis=-1)  # (N, K)
+        out[:, :, 18] = energy / (ch_e + eps)
     else:
         out[:, :, 18] = 1.0
 

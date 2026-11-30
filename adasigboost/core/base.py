@@ -13,7 +13,7 @@ from sklearn.utils.validation import validate_data
 
 from .. import _adasigboost_cpp  # type: ignore[attr-defined]
 from ..decomposition.base import FilterBankParams
-from ..decomposition.filterbank import apply_filterbank_np, fit_stage_filterbank
+from ..decomposition.filterbank import apply_filterbank_mix_np, fit_stage_filterbank
 from ..descriptors.time_freq import extract_descriptors
 from ..utils.seeding import set_deterministic_seed
 from ..utils.validation import check_signal_and_tabular
@@ -189,7 +189,7 @@ class AdaSigBoostBase(BaseEstimator):
             g, h = loss_fn.grad_hess(y, F)  # (N, L_out)
 
             # Block 1: OOF Residual-Guided Adaptive Signal Breakdown
-            filter_params, s_ch, s_mix = fit_stage_filterbank(
+            filter_params, ch_energy, s_mix = fit_stage_filterbank(
                 X_fft_np=X_fft_np,
                 X_fft_torch=X_fft_torch,
                 X_power_np=X_power_np,
@@ -212,7 +212,11 @@ class AdaSigBoostBase(BaseEstimator):
             )
 
             # Step 3: Extract physical descriptors Φ(s_{i,m,k}) -> (N, K, d_Φ)
-            desc = extract_descriptors(s_mix=s_mix, s_ch=s_ch, raw_energy=raw_energy)
+            desc = extract_descriptors(
+                s_mix=s_mix,
+                ch_energy=ch_energy if C > 1 else None,
+                raw_energy=raw_energy,
+            )
 
             if self.global_tree_mode:
                 # ABL-3: Pool all modes into one shared global tree per output
@@ -491,11 +495,16 @@ class AdaSigBoostBase(BaseEstimator):
             return F, mode_contribs
 
         X_fft_np = np.fft.rfft(X_3d, axis=-1)
+        X_mag_sq_np = X_fft_np.real**2 + X_fft_np.imag**2 if C > 1 else None
         raw_energy = np.mean(X_3d * X_3d, axis=(1, 2))
 
         for stage in self.stages_:
-            s_ch, s_mix = apply_filterbank_np(X_fft_np, stage.filter_params)
-            desc = extract_descriptors(s_mix=s_mix, s_ch=s_ch, raw_energy=raw_energy)
+            s_mix, ch_energy = apply_filterbank_mix_np(X_fft_np, stage.filter_params, X_mag_sq_np)
+            desc = extract_descriptors(
+                s_mix=s_mix,
+                ch_energy=ch_energy if C > 1 else None,
+                raw_energy=raw_energy,
+            )
 
             if stage.global_tree_mode:
                 X_pool = desc.reshape(N, -1)

@@ -18,7 +18,9 @@ htmlcov/
 venv/
 env/
 
-# LaTeX build artifacts
+# LaTeX & Manuscripts (kept strictly local)
+paper/
+docs/theory/
 *.aux
 *.log
 *.out
@@ -28,6 +30,8 @@ env/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.tex
+*.pdf
 
 # Data, logs, and heavy experiment outputs
 data/raw/

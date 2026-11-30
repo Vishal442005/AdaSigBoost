@@ -59,7 +59,7 @@ def test_family_e_deep_baselines_smoke() -> None:
     rng = np.random.default_rng(0)
     X = rng.normal(size=(16, 2, 32))
     y = np.array([0, 1] * 8)
-    for arch in ("patchtst", "moderntcn", "timesnet", "itransformer"):
+    for arch in ("patchtst", "moderntcn", "timesnet", "itransformer", "resnet1d", "inceptiontime"):
         mdl = DeepTimeSeriesBaseline(arch=arch, epochs=2, task="classification", seed=0).fit(X, y)
         probs = mdl.predict_proba(X)
         assert probs.shape == (16, 2)

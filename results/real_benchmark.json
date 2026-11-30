@@ -4,10 +4,10 @@
     "task": "multiclass",
     "models": {
       "AdaSigBoost": {
-        "primary_mean": 0.9293333333333335,
-        "primary_std": 0.0037712361663282566,
-        "train_time_s": 9.23060930133397,
-        "infer_ms_per_sample": 2.3109278093324974
+        "primary_mean": 0.9359999999999999,
+        "primary_std": 0.0032659863237108613,
+        "train_time_s": 5.749890161333799,
+        "infer_ms_per_sample": 1.3338768466686208
       },
       "XGBoost": {
         "primary_mean": 0.9346666666666666,
@@ -92,6 +92,18 @@
         "primary_std": 0.01236482466066095,
         "train_time_s": 0.9928572400000727,
         "infer_ms_per_sample": 0.007902186667100372
+      },
+      "1D-ResNet": {
+        "primary_mean": 0.9266666666666667,
+        "primary_std": 0.010498677165349092,
+        "train_time_s": 11.0281714369994,
+        "infer_ms_per_sample": 0.35579253599765553
+      },
+      "InceptionTime": {
+        "primary_mean": 0.9413333333333332,
+        "primary_std": 0.012364824660660897,
+        "train_time_s": 12.415863034333597,
+        "infer_ms_per_sample": 0.33367629333224613
       }
     }
   },
@@ -100,124 +112,140 @@
     "task": "binary",
     "models": {
       "AdaSigBoost": {
-        "primary_mean": 0.8295454545454546,
-        "primary_std": 0.23307000095326,
-        "train_time_s": 1.3086933123328588,
-        "infer_ms_per_sample": 0.7558147601874254,
-        "ece_mean": 0.017256074116855313,
-        "brier_mean": 0.03300734959879651
+        "primary_mean": 0.5985430278349444,
+        "primary_std": 0.044750503861983607,
+        "train_time_s": 2.252617897334858,
+        "infer_ms_per_sample": 0.4351818533604268,
+        "ece_mean": 0.19530208980815236,
+        "brier_mean": 0.29318248328821833
       },
       "XGBoost": {
-        "primary_mean": 0.6666666666666666,
-        "primary_std": 0.23570226039551584,
-        "train_time_s": 0.03941542633341063,
-        "infer_ms_per_sample": 0.03129554582342037,
-        "ece_mean": 0.01749687507899117,
-        "brier_mean": 0.03313559723510712
+        "primary_mean": 0.5288938566516103,
+        "primary_std": 0.04776678016857538,
+        "train_time_s": 0.4972143513332412,
+        "infer_ms_per_sample": 0.010554155994145407,
+        "ece_mean": 0.33530689398581853,
+        "brier_mean": 0.3785224072565549
       },
       "LightGBM": {
-        "primary_mean": 0.9217171717171717,
-        "primary_std": 0.030022580478446134,
-        "train_time_s": 0.07000792400018933,
-        "infer_ms_per_sample": 0.07299055237907474,
-        "ece_mean": 0.03381432680486246,
-        "brier_mean": 0.033835024069749274
+        "primary_mean": 0.5216227954577932,
+        "primary_std": 0.06210952751821595,
+        "train_time_s": 0.13296583033297793,
+        "infer_ms_per_sample": 0.011627797563539896,
+        "ece_mean": 0.36254818648662696,
+        "brier_mean": 0.3961786717269304
       },
       "CatBoost": {
-        "primary_mean": 0.9841269841269842,
-        "primary_std": 0.022447834323382487,
-        "train_time_s": 0.7967240519998692,
-        "infer_ms_per_sample": 0.05378825565013196,
-        "ece_mean": 0.029993824511389544,
-        "brier_mean": 0.03248923122130663
+        "primary_mean": 0.5801478901279391,
+        "primary_std": 0.03861558404136886,
+        "train_time_s": 0.681712766000904,
+        "infer_ms_per_sample": 0.011389023526988168,
+        "ece_mean": 0.2683206383509115,
+        "brier_mean": 0.33074786316461524
       },
       "DWT+LightGBM": {
-        "primary_mean": 1.0,
-        "primary_std": 0.0,
-        "train_time_s": 0.4212868159993377,
-        "infer_ms_per_sample": 3.693279390808042,
-        "ece_mean": 0.033822094473916264,
-        "brier_mean": 0.03383405065920657
+        "primary_mean": 0.6167939992081989,
+        "primary_std": 0.07074997734617856,
+        "train_time_s": 0.43210134499895503,
+        "infer_ms_per_sample": 1.2452931961327616,
+        "ece_mean": 0.21752712856667614,
+        "brier_mean": 0.29476491465135984
       },
       "EMD+XGBoost": {
-        "primary_mean": 0.6666666666666666,
-        "primary_std": 0.23570226039551584,
-        "train_time_s": 1.2222401946667862,
-        "infer_ms_per_sample": 13.840140633755974,
-        "ece_mean": 0.01749687507899117,
-        "brier_mean": 0.03313559723510712
+        "primary_mean": 0.5145449336078917,
+        "primary_std": 0.042758911210692016,
+        "train_time_s": 2.259207555000709,
+        "infer_ms_per_sample": 7.222217444354339,
+        "ece_mean": 0.30694332295008503,
+        "brier_mean": 0.3569562816547824
       },
       "VMD+CatBoost": {
-        "primary_mean": 0.9765512265512265,
-        "primary_std": 0.019447087982602553,
-        "train_time_s": 1.2746912899995853,
-        "infer_ms_per_sample": 13.169632153643605,
-        "ece_mean": 0.018792170775849635,
-        "brier_mean": 0.029676431934644025
+        "primary_mean": 0.4181861863021066,
+        "primary_std": 0.0260114598581353,
+        "train_time_s": 1.5662927463332987,
+        "infer_ms_per_sample": 4.864731684923027,
+        "ece_mean": 0.18572483501407988,
+        "brier_mean": 0.2951488179995732
       },
       "MultiRocket+Ridge": {
-        "primary_mean": 1.0,
-        "primary_std": 0.0,
-        "train_time_s": 0.05451377999937298,
-        "infer_ms_per_sample": 0.6878183377590507,
-        "ece_mean": 0.2622441394893088,
-        "brier_mean": 0.08077814895229943
+        "primary_mean": 0.48946945224339383,
+        "primary_std": 0.024171610902575722,
+        "train_time_s": 0.0541686813327639,
+        "infer_ms_per_sample": 0.24007288242034075,
+        "ece_mean": 0.18857949076768463,
+        "brier_mean": 0.29123435010323756
       },
       "MultiRocket+LightGBM": {
-        "primary_mean": 0.8524531024531025,
-        "primary_std": 0.0708927238450926,
-        "train_time_s": 0.2780891903336548,
-        "infer_ms_per_sample": 0.845361683088707,
-        "ece_mean": 0.03382731740570394,
-        "brier_mean": 0.03383435572679412
+        "primary_mean": 0.5090023483082814,
+        "primary_std": 0.02905742750070651,
+        "train_time_s": 0.1294827093333879,
+        "infer_ms_per_sample": 0.2020971660457219,
+        "ece_mean": 0.2439524879958882,
+        "brier_mean": 0.3200961980450216
       },
       "LearnableFilter+MLP": {
-        "primary_mean": 0.9220779220779222,
-        "primary_std": 0.05903974760599936,
-        "train_time_s": 0.06369151533423671,
-        "infer_ms_per_sample": 0.013014820641032864,
-        "ece_mean": 0.028530725324996786,
-        "brier_mean": 0.03251126575150691
+        "primary_mean": 0.5251711691451809,
+        "primary_std": 0.06735306848156847,
+        "train_time_s": 0.32117159233409137,
+        "infer_ms_per_sample": 0.0026475451200727563,
+        "ece_mean": 0.08290774260487854,
+        "brier_mean": 0.2570498515972602
       },
       "LearnableFilter+LightGBM": {
-        "primary_mean": 0.9653679653679653,
-        "primary_std": 0.024215997758785617,
-        "train_time_s": 0.08162119733303068,
-        "infer_ms_per_sample": 0.16420797602726114,
-        "ece_mean": 0.0352275477243486,
-        "brier_mean": 0.029431462036343996
+        "primary_mean": 0.47285932849426326,
+        "primary_std": 0.0383247663668215,
+        "train_time_s": 0.06715485499929248,
+        "infer_ms_per_sample": 0.011145103297487755,
+        "ece_mean": 0.22128341698448803,
+        "brier_mean": 0.31269967811694516
       },
       "PatchTST": {
-        "primary_mean": 0.9844877344877344,
-        "primary_std": 0.010977722983191156,
-        "train_time_s": 2.338109328333909,
-        "infer_ms_per_sample": 0.30865408564497976,
-        "ece_mean": 0.027999725426086253,
-        "brier_mean": 0.030537187576990556
+        "primary_mean": 0.5696327026966056,
+        "primary_std": 0.040355299007880784,
+        "train_time_s": 4.358648548666679,
+        "infer_ms_per_sample": 0.1668813130845582,
+        "ece_mean": 0.2993536481909288,
+        "brier_mean": 0.35341359739456846
       },
       "ModernTCN": {
-        "primary_mean": 0.9920634920634921,
-        "primary_std": 0.011223917161691244,
-        "train_time_s": 0.43940022966671677,
-        "infer_ms_per_sample": 0.11784802596290489,
-        "ece_mean": 0.04706181269703486,
-        "brier_mean": 0.04147077374848754
+        "primary_mean": 0.43929853511974165,
+        "primary_std": 0.03741600501730931,
+        "train_time_s": 0.5712128956668797,
+        "infer_ms_per_sample": 0.042141599984276114,
+        "ece_mean": 0.45452503116196813,
+        "brier_mean": 0.46781857868372745
       },
       "TimesNet": {
-        "primary_mean": 0.9484126984126985,
-        "primary_std": 0.07295546155099301,
-        "train_time_s": 0.1431049576666131,
-        "infer_ms_per_sample": 0.05980551308335064,
-        "ece_mean": 0.052240272182406795,
-        "brier_mean": 0.04456363192733241
+        "primary_mean": 0.4488695145535373,
+        "primary_std": 0.07206262594418822,
+        "train_time_s": 0.8163872413339656,
+        "infer_ms_per_sample": 0.039889902584177815,
+        "ece_mean": 0.483592046298662,
+        "brier_mean": 0.4876423562057253
       },
       "iTransformer": {
-        "primary_mean": 0.876984126984127,
-        "primary_std": 0.13410115276758572,
-        "train_time_s": 0.2611993166665343,
-        "infer_ms_per_sample": 0.04632465298351487,
-        "ece_mean": 0.025008059029627307,
-        "brier_mean": 0.022907417270988464
+        "primary_mean": 0.4975613977924576,
+        "primary_std": 0.02905309764158552,
+        "train_time_s": 0.7913242870005585,
+        "infer_ms_per_sample": 0.01954853859934777,
+        "ece_mean": 0.44184282681923115,
+        "brier_mean": 0.44947096526712876
+      },
+      "1D-ResNet": {
+        "primary_mean": 0.49205638616926234,
+        "primary_std": 0.09472709064196003,
+        "train_time_s": 1.5392597693329055,
+        "infer_ms_per_sample": 0.057463638943328864,
+        "ece_mean": 0.4450068213698697,
+        "brier_mean": 0.4528255255161855
+      },
+      "InceptionTime": {
+        "primary_mean": 0.5193511523429403,
+        "primary_std": 0.0850699889282131,
+        "train_time_s": 2.407077544000155,
+        "infer_ms_per_sample": 0.08303248792001346,
+        "ece_mean": 0.44362449227529027,
+        "brier_mean": 0.4477904195174895
       }
     }
   },
@@ -228,10 +256,10 @@
       "AdaSigBoost": {
         "primary_mean": 0.9709348622392101,
         "primary_std": 0.010192083712499335,
-        "train_time_s": 13.459355173334188,
-        "infer_ms_per_sample": 7.318325177903233,
-        "ece_mean": 0.08001499206580794,
-        "brier_mean": 0.04375717670302364
+        "train_time_s": 5.3473951746673265,
+        "infer_ms_per_sample": 3.347290831422258,
+        "ece_mean": 0.07542601665366634,
+        "brier_mean": 0.04358541738604219
       },
       "XGBoost": {
         "primary_mean": 0.9200111482720178,
@@ -344,6 +372,22 @@
         "infer_ms_per_sample": 0.022248061155829002,
         "ece_mean": 0.19637284123284326,
         "brier_mean": 0.492539385954539
+      },
+      "1D-ResNet": {
+        "primary_mean": 0.9818044274566015,
+        "primary_std": 0.013578462132562214,
+        "train_time_s": 6.239030421666636,
+        "infer_ms_per_sample": 0.38610865067630923,
+        "ece_mean": 0.01609823524923455,
+        "brier_mean": 0.036560208071023226
+      },
+      "InceptionTime": {
+        "primary_mean": 0.9781414237935978,
+        "primary_std": 0.015457039749709035,
+        "train_time_s": 7.675463704332894,
+        "infer_ms_per_sample": 0.4908358350499431,
+        "ece_mean": 0.020436840217609758,
+        "brier_mean": 0.033451889331142105
       }
     }
   },
@@ -354,10 +398,10 @@
       "AdaSigBoost": {
         "primary_mean": 1.0,
         "primary_std": 0.0,
-        "train_time_s": 26.712418213000092,
-        "infer_ms_per_sample": 14.072810861918494,
-        "ece_mean": 0.05967956176999089,
-        "brier_mean": 0.007866170320214114
+        "train_time_s": 25.704135718000543,
+        "infer_ms_per_sample": 12.353153719405498,
+        "ece_mean": 0.059873264629019526,
+        "brier_mean": 0.008651683970726003
       },
       "XGBoost": {
         "primary_mean": 0.8433132424877707,
@@ -470,6 +514,22 @@
         "infer_ms_per_sample": 0.01116463532935217,
         "ece_mean": 0.3042686188568776,
         "brier_mean": 0.6256885677576065
+      },
+      "1D-ResNet": {
+        "primary_mean": 1.0,
+        "primary_std": 0.0,
+        "train_time_s": 69.10485042100117,
+        "infer_ms_per_sample": 2.956603573096314,
+        "ece_mean": 0.0004755556583404541,
+        "brier_mean": 2.5558242526813046e-06
+      },
+      "InceptionTime": {
+        "primary_mean": 1.0,
+        "primary_std": 0.0,
+        "train_time_s": 68.17968819400085,
+        "infer_ms_per_sample": 2.2761284457707642,
+        "ece_mean": 0.0014853179454803467,
+        "brier_mean": 5.252635219221702e-06
       }
     }
   },
@@ -478,12 +538,12 @@
     "task": "binary",
     "models": {
       "AdaSigBoost": {
-        "primary_mean": 0.9971264367816092,
-        "primary_std": 0.0025642366545672052,
-        "train_time_s": 8.31958665666692,
-        "infer_ms_per_sample": 2.6912958986625504,
-        "ece_mean": 0.012875696245226288,
-        "brier_mean": 0.02022327752468339
+        "primary_mean": 0.9959291187739464,
+        "primary_std": 0.0035356377059945713,
+        "train_time_s": 3.8318193903335973,
+        "infer_ms_per_sample": 1.525922501333601,
+        "ece_mean": 0.021744153390790416,
+        "brier_mean": 0.01895865290206534
       },
       "XGBoost": {
         "primary_mean": 0.9981641123882503,
@@ -596,6 +656,22 @@
         "infer_ms_per_sample": 0.008096087999547308,
         "ece_mean": 0.008467479070027671,
         "brier_mean": 0.008679135296815459
+      },
+      "1D-ResNet": {
+        "primary_mean": 0.9787675606641123,
+        "primary_std": 0.02918204577831692,
+        "train_time_s": 10.528095255001972,
+        "infer_ms_per_sample": 0.29713454000496614,
+        "ece_mean": 0.013858827590942395,
+        "brier_mean": 0.020865445754781015
+      },
+      "InceptionTime": {
+        "primary_mean": 0.9992017879948915,
+        "primary_std": 0.0009644832354401955,
+        "train_time_s": 12.28377977900042,
+        "infer_ms_per_sample": 0.2565022493314852,
+        "ece_mean": 0.014710115353266382,
+        "brier_mean": 0.008151539529170642
       }
     }
   },
@@ -604,10 +680,10 @@
     "task": "regression",
     "models": {
       "AdaSigBoost": {
-        "primary_mean": 4.131942937441104,
-        "primary_std": 0.4732270797888649,
-        "train_time_s": 12.542668449332874,
-        "infer_ms_per_sample": 4.183649597149324
+        "primary_mean": 4.255226357613676,
+        "primary_std": 0.34321581045601796,
+        "train_time_s": 4.707325247331028,
+        "infer_ms_per_sample": 2.0283176951796094
       },
       "XGBoost": {
         "primary_mean": 5.067946918507949,
@@ -692,6 +768,18 @@
         "primary_std": 2.252878413076257,
         "train_time_s": 0.9194585813333257,
         "infer_ms_per_sample": 0.01955140285226759
+      },
+      "1D-ResNet": {
+        "primary_mean": 7.694593074062504,
+        "primary_std": 4.493291643860392,
+        "train_time_s": 9.327327579667326,
+        "infer_ms_per_sample": 0.47475357753743036
+      },
+      "InceptionTime": {
+        "primary_mean": 8.507070597480325,
+        "primary_std": 2.625063527561785,
+        "train_time_s": 9.491227785333953,
+        "infer_ms_per_sample": 0.2662187219222733
       }
     }
   },
@@ -700,12 +788,12 @@
     "task": "binary",
     "models": {
       "AdaSigBoost": {
-        "primary_mean": 0.9487563675460082,
-        "primary_std": 0.026407856232607413,
-        "train_time_s": 19.061339886332764,
-        "infer_ms_per_sample": 8.498847798669885,
-        "ece_mean": 0.04914648360492143,
-        "brier_mean": 0.09433768737684829
+        "primary_mean": 0.9495476804144879,
+        "primary_std": 0.02465318123594713,
+        "train_time_s": 10.933003643667083,
+        "infer_ms_per_sample": 4.44992323066496,
+        "ece_mean": 0.04425731553867703,
+        "brier_mean": 0.09377695332735453
       },
       "XGBoost": {
         "primary_mean": 0.7213049629487261,
@@ -818,6 +906,22 @@
         "infer_ms_per_sample": 0.013149312000071708,
         "ece_mean": 0.24769260843594867,
         "brier_mean": 0.27853865483555995
+      },
+      "1D-ResNet": {
+        "primary_mean": 0.9706094281569969,
+        "primary_std": 0.00724460624579308,
+        "train_time_s": 45.18970049999916,
+        "infer_ms_per_sample": 1.2333282600011444,
+        "ece_mean": 0.11457596516609193,
+        "brier_mean": 0.13562128681122124
+      },
+      "InceptionTime": {
+        "primary_mean": 0.97086814231106,
+        "primary_std": 0.008239963883745307,
+        "train_time_s": 86.78102848933243,
+        "infer_ms_per_sample": 2.04818764400261,
+        "ece_mean": 0.08338557203610737,
+        "brier_mean": 0.11916044330476085
       }
     }
   },
@@ -826,12 +930,12 @@
     "task": "multiclass",
     "models": {
       "AdaSigBoost": {
-        "primary_mean": 0.5853333333333334,
-        "primary_std": 0.02619584360585131,
-        "train_time_s": 11.945380633333116,
-        "infer_ms_per_sample": 3.364758902670777,
-        "ece_mean": 0.10390575848844713,
-        "brier_mean": 0.5611655750052397
+        "primary_mean": 0.584,
+        "primary_std": 0.022861904265976295,
+        "train_time_s": 20.320894572665566,
+        "infer_ms_per_sample": 6.411122941334422,
+        "ece_mean": 0.09766801934843894,
+        "brier_mean": 0.5721892323588168
       },
       "XGBoost": {
         "primary_mean": 0.676,
@@ -944,129 +1048,161 @@
         "infer_ms_per_sample": 0.00843337733355535,
         "ece_mean": 0.15818613652388255,
         "brier_mean": 0.532226433356603
+      },
+      "1D-ResNet": {
+        "primary_mean": 0.5253333333333333,
+        "primary_std": 0.0343058142140496,
+        "train_time_s": 47.65283199100062,
+        "infer_ms_per_sample": 1.2132571786642075,
+        "ece_mean": 0.0730353158513705,
+        "brier_mean": 0.6114278435707092
+      },
+      "InceptionTime": {
+        "primary_mean": 0.5946666666666668,
+        "primary_std": 0.08167142843260565,
+        "train_time_s": 52.92857737299952,
+        "infer_ms_per_sample": 1.1554312266671332,
+        "ece_mean": 0.10798726660013198,
+        "brier_mean": 0.5552384654680887
       }
     }
   },
   "_stats": {
     "friedman_nemenyi": {
-      "friedman_stat": 24.79963277484511,
-      "p_value": 0.036597769105439035,
-      "critical_difference_05": 7.582506511701787,
+      "friedman_stat": 28.39708214398986,
+      "p_value": 0.028333284244964493,
+      "critical_difference_05": 8.561855311496451,
       "avg_ranks": {
-        "AdaSigBoost": 6.0,
-        "XGBoost": 8.625,
-        "LightGBM": 7.375,
-        "CatBoost": 7.4375,
-        "DWT+LightGBM": 7.8125,
-        "EMD+XGBoost": 10.4375,
-        "VMD+CatBoost": 7.75,
-        "MultiRocket+Ridge": 5.0625,
-        "MultiRocket+LightGBM": 5.75,
-        "LearnableFilter+MLP": 12.875,
-        "LearnableFilter+LightGBM": 8.25,
-        "PatchTST": 6.5,
-        "ModernTCN": 7.625,
-        "TimesNet": 7.5,
-        "iTransformer": 11.0
+        "AdaSigBoost": 5.125,
+        "XGBoost": 8.5625,
+        "LightGBM": 8.125,
+        "CatBoost": 8.3125,
+        "DWT+LightGBM": 9.125,
+        "EMD+XGBoost": 11.125,
+        "VMD+CatBoost": 10.25,
+        "MultiRocket+Ridge": 7.125,
+        "MultiRocket+LightGBM": 6.125,
+        "LearnableFilter+MLP": 14.125,
+        "LearnableFilter+LightGBM": 10.5,
+        "PatchTST": 7.5,
+        "ModernTCN": 10.5625,
+        "TimesNet": 9.5,
+        "iTransformer": 12.25,
+        "1D-ResNet": 8.6875,
+        "InceptionTime": 6.0
       }
     },
     "wilcoxon_holm": [
       {
         "baseline": "EMD+XGBoost",
-        "mean_diff": 0.18581601253113328,
+        "mean_diff": 0.16116141432736364,
         "p_raw": 0.00390625,
-        "p_holm": 0.0546875,
+        "p_holm": 0.0625,
         "significant_05": false
       },
       {
         "baseline": "LearnableFilter+MLP",
-        "mean_diff": 1.8522055551454084,
+        "mean_diff": 1.8581490844258846,
+        "p_raw": 0.0078125,
+        "p_holm": 0.1171875,
+        "significant_05": false
+      },
+      {
+        "baseline": "ModernTCN",
+        "mean_diff": 0.3217349103081032,
+        "p_raw": 0.0078125,
+        "p_holm": 0.1171875,
+        "significant_05": false
+      },
+      {
+        "baseline": "TimesNet",
+        "mean_diff": 0.3865120510760147,
         "p_raw": 0.0234375,
         "p_holm": 0.3046875,
         "significant_05": false
       },
       {
-        "baseline": "XGBoost",
-        "mean_diff": 0.17961337117696197,
-        "p_raw": 0.07421875,
-        "p_holm": 0.890625,
-        "significant_05": false
-      },
-      {
-        "baseline": "ModernTCN",
-        "mean_diff": 0.2963091055262509,
-        "p_raw": 0.0859375,
-        "p_holm": 0.9453125,
+        "baseline": "VMD+CatBoost",
+        "mean_diff": 0.30195948481550167,
+        "p_raw": 0.02734375,
+        "p_holm": 0.328125,
         "significant_05": false
       },
       {
         "baseline": "iTransformer",
-        "mean_diff": 0.6225299637661253,
-        "p_raw": 0.09765625,
-        "p_holm": 0.9765625,
-        "significant_05": false
-      },
-      {
-        "baseline": "DWT+LightGBM",
-        "mean_diff": 0.16898455211011093,
-        "p_raw": 0.109375,
-        "p_holm": 0.984375,
-        "significant_05": false
-      },
-      {
-        "baseline": "TimesNet",
-        "mean_diff": 0.3677389679297361,
-        "p_raw": 0.171875,
-        "p_holm": 1.0,
-        "significant_05": false
-      },
-      {
-        "baseline": "VMD+CatBoost",
-        "mean_diff": 0.2758336696204783,
-        "p_raw": 0.19140625,
-        "p_holm": 1.0,
-        "significant_05": false
-      },
-      {
-        "baseline": "LightGBM",
-        "mean_diff": 0.11702391002081325,
-        "p_raw": 0.23046875,
-        "p_holm": 1.0,
-        "significant_05": false
-      },
-      {
-        "baseline": "CatBoost",
-        "mean_diff": 0.1834613371804079,
-        "p_raw": 0.2734375,
-        "p_holm": 1.0,
-        "significant_05": false
-      },
-      {
-        "baseline": "LearnableFilter+LightGBM",
-        "mean_diff": 0.019574965527062338,
-        "p_raw": 0.296875,
-        "p_holm": 1.0,
+        "mean_diff": 0.6262879900789675,
+        "p_raw": 0.02734375,
+        "p_holm": 0.328125,
         "significant_05": false
       },
       {
         "baseline": "PatchTST",
-        "mean_diff": 0.32770589241844805,
-        "p_raw": 0.296875,
-        "p_holm": 1.0,
+        "mean_diff": 0.33589295655622264,
+        "p_raw": 0.03125,
+        "p_holm": 0.328125,
+        "significant_05": false
+      },
+      {
+        "baseline": "DWT+LightGBM",
+        "mean_diff": 0.17321548737296955,
+        "p_raw": 0.046875,
+        "p_holm": 0.421875,
+        "significant_05": false
+      },
+      {
+        "baseline": "XGBoost",
+        "mean_diff": 0.15316515759272747,
+        "p_raw": 0.07421875,
+        "p_holm": 0.59375,
+        "significant_05": false
+      },
+      {
+        "baseline": "LightGBM",
+        "mean_diff": 0.12336589221711902,
+        "p_raw": 0.07421875,
+        "p_holm": 0.59375,
+        "significant_05": false
+      },
+      {
+        "baseline": "CatBoost",
+        "mean_diff": 0.19028890909417198,
+        "p_raw": 0.07421875,
+        "p_holm": 0.59375,
+        "significant_05": false
+      },
+      {
+        "baseline": "LearnableFilter+LightGBM",
+        "mean_diff": 0.037468730300158556,
+        "p_raw": 0.0859375,
+        "p_holm": 0.59375,
+        "significant_05": false
+      },
+      {
+        "baseline": "1D-ResNet",
+        "mean_diff": 0.44988545040805544,
+        "p_raw": 0.109375,
+        "p_holm": 0.59375,
         "significant_05": false
       },
       {
         "baseline": "MultiRocket+Ridge",
-        "mean_diff": 0.278983755884883,
-        "p_raw": 0.6015625,
-        "p_holm": 1.0,
+        "mean_diff": 0.2991302595183422,
+        "p_raw": 0.2109375,
+        "p_holm": 0.6328125,
         "significant_05": false
       },
       {
         "baseline": "MultiRocket+LightGBM",
-        "mean_diff": 0.1584421974598435,
-        "p_raw": 0.703125,
-        "p_holm": 1.0,
+        "mean_diff": 0.15770372689182963,
+        "p_raw": 0.3984375,
+        "p_holm": 0.796875,
+        "significant_05": false
+      },
+      {
+        "baseline": "InceptionTime",
+        "mean_diff": 0.5354045528358435,
+        "p_raw": 0.65625,
+        "p_holm": 0.796875,
         "significant_05": false
       }
     ]

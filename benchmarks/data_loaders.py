@@ -31,13 +31,24 @@ class BenchmarkDataset:
 DATA_ROOT = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 
-def download_file(url: str, dest: Path) -> Path:
-    """Download a file if missing."""
+def download_file(url: str, dest: Path, retries: int = 3) -> Path:
+    """Download a file if missing with short transient retry."""
+    import time
+
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
-        req = urllib.request.Request(url, headers={"User-Agent": "AdaSigBoost-Benchmarks/0.1"})
-        with urllib.request.urlopen(req, timeout=60) as resp, open(dest, "wb") as f:
-            f.write(resp.read())
+        last_err: Exception | None = None
+        for attempt in range(retries):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "AdaSigBoost-Benchmarks/0.1"})
+                with urllib.request.urlopen(req, timeout=60) as resp, open(dest, "wb") as f:
+                    f.write(resp.read())
+                return dest
+            except Exception as exc:
+                last_err = exc
+                time.sleep(1.5 * (attempt + 1))
+        assert last_err is not None
+        raise last_err
     return dest
 
 
@@ -175,15 +186,16 @@ def load_etth1_forecasting(
 
 
 def load_eeg_eyestate(window_size: int = 32) -> BenchmarkDataset:
-    """Download OpenML EEG Eye State (14 channels @ 128Hz) with contiguous block groups."""
-    csv_path = DATA_ROOT / "neuro" / "eeg_eyestate.csv"
+    """Download OpenML EEG Eye State (DID 1471, 14 channels @ 128Hz) with contiguous block groups."""
+    csv_path = DATA_ROOT / "neuro" / "eeg_eyestate_1471.csv"
     if not csv_path.exists():
-        url = "https://www.openml.org/data/get_csv/1587932/phpo22668.csv"
+        url = "https://www.openml.org/data/get_csv/1587924/phplE7q6h.csv"
         download_file(url, csv_path)
 
     raw = np.genfromtxt(csv_path, delimiter=",", skip_header=1)
     signals = raw[:, :14]
-    labels = raw[:, 14].astype(np.int64)
+    # OpenML 1471 encodes Class as {1, 2} (1=open, 2=closed)
+    labels = (raw[:, 14] > 1.5).astype(np.int64)
     # Normalize per channel robustly (clipping sensor spike outliers > 10 MAD)
     med = np.median(signals, axis=0, keepdims=True)
     mad = np.median(np.abs(signals - med), axis=0, keepdims=True) + 1e-6

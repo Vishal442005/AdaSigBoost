@@ -35,27 +35,21 @@ def build_filter_masks_np(
 ) -> np.ndarray:
     """Construct unit-L2-normalized frequency responses H_k(ω) of shape (K, F)."""
     n_freq = T // 2 + 1
-    freqs = np.linspace(0.0, np.pi, n_freq, dtype=np.float64)
-    K = len(atom_types)
-    H = np.zeros((K, n_freq), dtype=np.float64)
-    w_dft = _dft_weights_np(n_freq, T)
+    freqs = np.linspace(0.0, np.pi, n_freq, dtype=np.float64)[np.newaxis, :]  # (1, F)
+    om = np.asarray(omega, dtype=np.float64)[:, np.newaxis]
+    sg = np.maximum(np.asarray(sigma, dtype=np.float64), 1e-3)[:, np.newaxis]
+    w_dft = _dft_weights_np(n_freq, T)[np.newaxis, :]
 
-    for k, atype in enumerate(atom_types):
-        om = float(omega[k])
-        sg = max(float(sigma[k]), 1e-3)
-        if atype == "trend":
-            raw = 1.0 / np.sqrt(1.0 + (freqs / max(om, 1e-3)) ** 4)
-        elif atype == "rational":
-            raw = 1.0 / (1.0 + ((freqs - om) / sg) ** 2) + 1.0 / (
-                1.0 + ((freqs + om) / sg) ** 2
-            )
-        else:
-            raw = np.exp(-0.5 * ((freqs - om) / sg) ** 2) + np.exp(
-                -0.5 * ((freqs + om) / sg) ** 2
-            )
-        norm = np.sqrt(np.sum(w_dft * (raw * raw)) / max(float(T), 1.0) + eps_norm)
-        H[k] = raw / norm
-    return H
+    is_trend = np.array([a == "trend" for a in atom_types])[:, np.newaxis]
+    is_rat = np.array([a == "rational" for a in atom_types])[:, np.newaxis]
+
+    raw_tr = 1.0 / np.sqrt(1.0 + (freqs / np.maximum(om, 1e-3)) ** 4)
+    raw_rat = 1.0 / (1.0 + ((freqs - om) / sg) ** 2) + 1.0 / (1.0 + ((freqs + om) / sg) ** 2)
+    raw_gm = np.exp(-0.5 * ((freqs - om) / sg) ** 2) + np.exp(-0.5 * ((freqs + om) / sg) ** 2)
+
+    raw = np.where(is_trend, raw_tr, np.where(is_rat, raw_rat, raw_gm))
+    norms = np.sqrt(np.sum(w_dft * (raw * raw), axis=-1, keepdims=True) / max(float(T), 1.0) + eps_norm)
+    return raw / norms
 
 
 def build_filter_masks_torch(
@@ -67,25 +61,21 @@ def build_filter_masks_torch(
 ) -> torch.Tensor:
     """Differentiable unit-L2-normalized frequency masks H_k(ω) of shape (K, F)."""
     n_freq = T // 2 + 1
-    freqs = torch.linspace(0.0, np.pi, n_freq, dtype=omega.dtype, device=omega.device)
-    w_dft = _dft_weights_torch(n_freq, T, omega.dtype, omega.device)
-    masks = []
-    for k, atype in enumerate(atom_types):
-        om = omega[k]
-        sg = torch.clamp(sigma[k], min=1e-3)
-        if atype == "trend":
-            raw = 1.0 / torch.sqrt(1.0 + (freqs / torch.clamp(om, min=1e-3)) ** 4)
-        elif atype == "rational":
-            raw = 1.0 / (1.0 + ((freqs - om) / sg) ** 2) + 1.0 / (
-                1.0 + ((freqs + om) / sg) ** 2
-            )
-        else:
-            raw = torch.exp(-0.5 * ((freqs - om) / sg) ** 2) + torch.exp(
-                -0.5 * ((freqs + om) / sg) ** 2
-            )
-        norm = torch.sqrt(torch.sum(w_dft * (raw * raw)) / max(float(T), 1.0) + eps_norm)
-        masks.append(raw / norm)
-    return torch.stack(masks, dim=0)
+    freqs = torch.linspace(0.0, np.pi, n_freq, dtype=omega.dtype, device=omega.device).unsqueeze(0)
+    w_dft = _dft_weights_torch(n_freq, T, omega.dtype, omega.device).unsqueeze(0)
+    om = omega.unsqueeze(-1)
+    sg = torch.clamp(sigma, min=1e-3).unsqueeze(-1)
+
+    is_trend = torch.tensor([a == "trend" for a in atom_types], dtype=torch.bool, device=omega.device).unsqueeze(-1)
+    is_rat = torch.tensor([a == "rational" for a in atom_types], dtype=torch.bool, device=omega.device).unsqueeze(-1)
+
+    raw_tr = torch.rsqrt(1.0 + (freqs / torch.clamp(om, min=1e-3)) ** 4)
+    raw_rat = 1.0 / (1.0 + ((freqs - om) / sg) ** 2) + 1.0 / (1.0 + ((freqs + om) / sg) ** 2)
+    raw_gm = torch.exp(-0.5 * ((freqs - om) / sg) ** 2) + torch.exp(-0.5 * ((freqs + om) / sg) ** 2)
+
+    raw = torch.where(is_trend, raw_tr, torch.where(is_rat, raw_rat, raw_gm))
+    norms = torch.sqrt(torch.sum(w_dft * (raw * raw), dim=-1, keepdim=True) / max(float(T), 1.0) + eps_norm)
+    return raw / norms
 
 
 def apply_filterbank_np(
@@ -99,6 +89,28 @@ def apply_filterbank_np(
     s_ch = np.fft.irfft(S_fft, n=T, axis=-1)
     s_mix = np.einsum("kc,nkct->nkt", params.channel_weights, s_ch)
     return s_ch, s_mix
+
+
+def apply_filterbank_mix_np(
+    X_fft: np.ndarray,
+    params: FilterBankParams,
+    X_fft_mag_sq: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Fast filterbank application exploiting Fourier linearity and Parseval's theorem.
+
+    Returns (s_mix (N, K, T), ch_energy (N, K)) using C-times fewer inverse FFTs.
+    """
+    T = params.signal_length
+    H = build_filter_masks_np(params.atom_types, params.omega, params.sigma, T)
+    X_mix_fft = np.einsum("kc,ncf->nkf", params.channel_weights, X_fft)
+    s_mix = np.fft.irfft(X_mix_fft * H[np.newaxis, :, :], n=T, axis=-1)
+    if X_fft_mag_sq is None:
+        X_fft_mag_sq = X_fft.real**2 + X_fft.imag**2
+    n_freq = X_fft.shape[-1]
+    w_dft = _dft_weights_np(n_freq, T)
+    H_sq_w = (H * H) * (w_dft[np.newaxis, :] / max(float(T * T), 1.0))
+    ch_energy = np.einsum("ncf,kf->nk", X_fft_mag_sq, H_sq_w) / max(float(X_fft.shape[1]), 1.0)
+    return s_mix, ch_energy
 
 
 def apply_filterbank_torch(
@@ -115,6 +127,22 @@ def apply_filterbank_torch(
     s_ch = torch.fft.irfft(S_fft, n=T, dim=-1)
     s_mix = torch.einsum("kc,nkct->nkt", channel_weights, s_ch)
     return s_ch, s_mix
+
+
+def apply_filterbank_mix_torch(
+    X_fft: torch.Tensor,
+    atom_types: tuple[str, ...],
+    omega: torch.Tensor,
+    sigma: torch.Tensor,
+    channel_weights: torch.Tensor,
+    T: int,
+) -> torch.Tensor:
+    """Fast Block 1 forward pass exploiting Fourier linearity before irfft (C-times fewer FFTs)."""
+    H = build_filter_masks_torch(atom_types, omega, sigma, T)
+    X_mix_fft = torch.einsum("kc,ncf->nkf", channel_weights.to(X_fft.real.dtype), X_fft.real) + 1j * torch.einsum(
+        "kc,ncf->nkf", channel_weights.to(X_fft.real.dtype), X_fft.imag
+    )
+    return torch.fft.irfft(X_mix_fft * H.unsqueeze(0), n=T, dim=-1)
 
 
 def compute_residual_spectral_peaks(
@@ -244,7 +272,7 @@ def _optimize_single_filterbank(
         else:
             ch_w = torch.ones((n_modes, 1), dtype=dtype, device=device)
 
-        _, s_mix = apply_filterbank_torch(
+        s_mix = apply_filterbank_mix_torch(
             X_fft_train, atom_types, omega, sigma, ch_w, signal_length
         )
         stats = extract_differentiable_stats(s_mix, mode=block1_mode)
@@ -372,8 +400,8 @@ def fit_stage_filterbank(
             n_channels=n_channels,
             signal_length=signal_length,
         )
-        s_ch, s_mix = apply_filterbank_np(X_fft_np, params)
-        return params, s_ch, s_mix
+        s_mix, ch_e = apply_filterbank_mix_np(X_fft_np, params)
+        return params, ch_e, s_mix
 
     g_2d = g_np[:, np.newaxis] if g_np.ndim == 1 else g_np
     h_2d = h_np[:, np.newaxis] if h_np.ndim == 1 else h_np
@@ -416,12 +444,13 @@ def fit_stage_filterbank(
             n_channels=n_channels,
             signal_length=signal_length,
         )
-        s_ch, s_mix = apply_filterbank_np(X_fft_np, params)
-        return params, s_ch, s_mix
+        s_mix, ch_e = apply_filterbank_mix_np(X_fft_np, params)
+        return params, ch_e, s_mix
 
     # Honest Q-fold OOF cross-fitting: fold q is decomposed using filterbank fitted on != q
-    s_ch_oof = np.zeros((N, n_modes, n_channels, signal_length), dtype=np.float64)
+    ch_energy_oof = np.zeros((N, n_modes), dtype=np.float64)
     s_mix_oof = np.zeros((N, n_modes, signal_length), dtype=np.float64)
+    X_mag_sq_np = X_fft_np.real**2 + X_fft_np.imag**2
     omegas_fold = []
     sigmas_fold = []
     chs_fold = []
@@ -467,8 +496,8 @@ def fit_stage_filterbank(
             n_channels=n_channels,
             signal_length=signal_length,
         )
-        s_ch_q, s_mix_q = apply_filterbank_np(X_fft_np[val_mask], fold_params)
-        s_ch_oof[val_mask] = s_ch_q
+        s_mix_q, ch_e_q = apply_filterbank_mix_np(X_fft_np[val_mask], fold_params, X_mag_sq_np[val_mask])
+        ch_energy_oof[val_mask] = ch_e_q
         s_mix_oof[val_mask] = s_mix_q
 
     # Consensus parameters for inference
@@ -482,4 +511,4 @@ def fit_stage_filterbank(
         n_channels=n_channels,
         signal_length=signal_length,
     )
-    return consensus_params, s_ch_oof, s_mix_oof
+    return consensus_params, ch_energy_oof, s_mix_oof

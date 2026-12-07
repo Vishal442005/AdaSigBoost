@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: AdaSigBoost
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: Vishal
+    family-names: Chandel
+    email: chandelvishal445@gmail.com
+    affiliation: "Department of Electronics and Communication Engineering, Jawaharlal Nehru Government Engineering College, Sundernagar, Mandi, Himachal Pradesh, India"
+repository-code: "https://github.com/Vishal442005/AdaSigBoost"
+license: MIT
+version: 0.1.2
+date-released: "2026-12-07"
+keywords:
+  - gradient-boosting
+  - signal-decomposition
+  - time-series
+  - gabor-filterbank
+  - interpretable-ml

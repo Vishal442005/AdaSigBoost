@@ -23,7 +23,7 @@ Install the prebuilt Linux `cp310` wheel from [GitHub Releases](https://github.c
 
 ```bash
 # Option A: Install prebuilt wheel (Linux Python 3.10)
-pip install https://github.com/Vishal442005/AdaSigBoost/releases/download/v0.1.2/adasigboost-0.1.0-cp310-cp310-linux_x86_64.whl
+pip install https://github.com/Vishal442005/AdaSigBoost/releases/download/v0.1.2/adasigboost-0.1.2-cp310-cp310-linux_x86_64.whl
 
 # Option B: Build and install from source
 git clone https://github.com/Vishal442005/AdaSigBoost.git
@@ -71,23 +71,23 @@ All results below are measured across multi-seed cross-validation folds in [`res
 
 | Model | `ECG5000` (Acc $\uparrow$) | `eeg_eyestate` (AUROC $\uparrow$) | `Epilepsy` (Acc $\uparrow$) | `cwru_bearing` (Acc $\uparrow$) | `Wafer` (AUROC $\uparrow$) | `etth1_energy` (MAE $\downarrow$) | `FordA` (AUROC $\uparrow$) | `InsectWingbeat` (Acc $\uparrow$) | Avg Rank $\downarrow$ | Mean ECE $\downarrow$ | Mean Brier $\downarrow$ | Mean Train (s) | Mean Infer (ms/ex) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **AdaSigBoost** | 0.936 | 0.599 | 0.971 | **1.000** | 0.996 | 4.255 | 0.950 | 0.584 | **5.125** | 0.0824 | **0.1717** | 9.86 | 3.986 |
-| `InceptionTime` | 0.941 | 0.519 | 0.978 | **1.000** | **0.999** | 8.507 | **0.971** | 0.595 | 6.000 | 0.1119 | 0.1940 | 31.52 | 0.864 |
-| `MultiRocket+LightGBM` | 0.944 | 0.509 | 0.938 | **1.000** | **0.999** | 5.495 | 0.968 | 0.655 | 6.125 | 0.0987 | 0.1783 | 2.18 | 1.615 |
-| `MultiRocket+Ridge` | **0.949** | 0.490 | 0.953 | **1.000** | **1.000** | 6.558 | 0.917 | 0.636 | 7.125 | 0.2711 | 0.2590 | 0.92 | 1.890 |
-| `PatchTST` | 0.931 | 0.570 | **0.989** | **1.000** | 0.994 | 6.826 | 0.923 | 0.512 | 7.500 | 0.0952 | 0.1971 | 8.70 | 0.194 |
-| `LightGBM` | 0.935 | 0.522 | 0.942 | 0.892 | **0.999** | 4.861 | 0.696 | 0.669 | 8.125 | 0.1297 | 0.2295 | 0.93 | 0.021 |
-| `CatBoost` | 0.935 | 0.580 | 0.938 | 0.891 | **0.999** | 5.460 | 0.700 | 0.675 | 8.313 | 0.0992 | 0.2187 | 3.75 | 0.014 |
-| `XGBoost` | 0.935 | 0.529 | 0.920 | 0.843 | 0.998 | 5.068 | 0.721 | **0.676** | 8.563 | 0.1154 | 0.2314 | 2.09 | 0.013 |
-| `1D-ResNet` | 0.927 | 0.492 | 0.982 | **1.000** | 0.979 | 7.695 | **0.971** | 0.525 | 8.688 | 0.1105 | 0.2096 | 25.08 | 0.872 |
-| `DWT+LightGBM` | 0.891 | **0.617** | 0.975 | **1.000** | 0.940 | 5.139 | 0.910 | 0.201 | 9.125 | 0.1144 | 0.2553 | 0.39 | 0.668 |
-| `TimesNet` | 0.923 | 0.449 | 0.956 | **1.000** | 0.995 | 7.152 | 0.955 | 0.561 | 9.500 | 0.1091 | 0.2039 | 0.77 | 0.037 |
-| `VMD+CatBoost` | 0.899 | 0.418 | **0.989** | 0.998 | 0.988 | 6.344 | 0.946 | 0.469 | 10.250 | **0.0667** | 0.1839 | 9.81 | 22.871 |
-| `LearnableFilter+LightGBM` | 0.869 | 0.473 | 0.960 | **1.000** | 0.960 | **3.896** | 0.892 | 0.223 | 10.500 | 0.1060 | 0.2550 | 0.41 | 0.030 |
-| `ModernTCN` | 0.927 | 0.439 | 0.971 | **1.000** | 0.920 | 6.436 | 0.925 | 0.460 | 10.563 | 0.1110 | 0.2298 | 6.82 | 0.412 |
-| `EMD+XGBoost` | 0.751 | 0.515 | 0.953 | 0.920 | 0.983 | 4.685 | 0.808 | 0.247 | 11.125 | 0.1466 | 0.2840 | 5.64 | 15.026 |
-| `iTransformer` | 0.919 | 0.498 | 0.687 | 0.652 | 0.998 | 8.332 | 0.724 | 0.624 | 12.250 | 0.2261 | 0.3979 | 0.83 | 0.014 |
-| `LearnableFilter+MLP` | 0.732 | 0.525 | 0.916 | **1.000** | 0.506 | 17.525 | 0.603 | 0.157 | 14.125 | 0.0876 | 0.2782 | 0.39 | 0.011 |
+| **AdaSigBoost** | 0.936 ± 0.003 | 0.599 ± 0.045 | 0.971 ± 0.010 | **1.000 ± 0.000** | 0.996 ± 0.004 | 4.255 ± 0.343 | 0.950 ± 0.025 | 0.584 ± 0.023 | **5.125** | 0.0824 | **0.1717** | 9.86 | 3.986 |
+| `InceptionTime` | 0.941 ± 0.012 | 0.519 ± 0.085 | 0.978 ± 0.015 | **1.000 ± 0.000** | **0.999 ± 0.001** | 8.507 ± 2.625 | **0.971 ± 0.008** | 0.595 ± 0.082 | 6.000 | 0.1119 | 0.1940 | 31.52 | 0.864 |
+| `MultiRocket+LightGBM` | 0.944 ± 0.000 | 0.509 ± 0.029 | 0.938 ± 0.010 | **1.000 ± 0.000** | **0.999 ± 0.001** | 5.495 ± 1.340 | 0.968 ± 0.005 | 0.655 ± 0.020 | 6.125 | 0.0987 | 0.1783 | 2.18 | 1.615 |
+| `MultiRocket+Ridge` | **0.949 ± 0.005** | 0.489 ± 0.024 | 0.953 ± 0.005 | **1.000 ± 0.000** | **1.000 ± 0.000** | 6.558 ± 1.043 | 0.917 ± 0.011 | 0.636 ± 0.009 | 7.125 | 0.2711 | 0.2590 | 0.92 | 1.890 |
+| `PatchTST` | 0.931 ± 0.007 | 0.570 ± 0.040 | **0.989 ± 0.009** | **1.000 ± 0.000** | 0.994 ± 0.004 | 6.826 ± 1.132 | 0.923 ± 0.024 | 0.512 ± 0.009 | 7.500 | 0.0952 | 0.1971 | 8.70 | 0.194 |
+| `LightGBM` | 0.935 ± 0.004 | 0.522 ± 0.062 | 0.942 ± 0.010 | 0.892 ± 0.106 | **0.999 ± 0.001** | 4.861 ± 1.738 | 0.696 ± 0.003 | 0.669 ± 0.014 | 8.125 | 0.1297 | 0.2295 | 0.93 | 0.021 |
+| `CatBoost` | 0.935 ± 0.007 | 0.580 ± 0.039 | 0.938 ± 0.013 | 0.891 ± 0.105 | **0.999 ± 0.001** | 5.460 ± 2.034 | 0.700 ± 0.033 | 0.675 ± 0.005 | 8.312 | 0.0992 | 0.2187 | 3.75 | 0.014 |
+| `XGBoost` | 0.935 ± 0.004 | 0.529 ± 0.048 | 0.920 ± 0.005 | 0.843 ± 0.057 | 0.998 ± 0.002 | 5.068 ± 1.917 | 0.721 ± 0.021 | **0.676 ± 0.011** | 8.562 | 0.1154 | 0.2314 | 2.09 | 0.013 |
+| `1D-ResNet` | 0.927 ± 0.010 | 0.492 ± 0.095 | 0.982 ± 0.014 | **1.000 ± 0.000** | 0.979 ± 0.029 | 7.695 ± 4.493 | **0.971 ± 0.007** | 0.525 ± 0.034 | 8.688 | 0.1105 | 0.2096 | 25.08 | 0.872 |
+| `DWT+LightGBM` | 0.891 ± 0.011 | **0.617 ± 0.071** | 0.975 ± 0.005 | **1.000 ± 0.000** | 0.940 ± 0.013 | 5.139 ± 0.865 | 0.910 ± 0.013 | 0.201 ± 0.012 | 9.125 | 0.1144 | 0.2553 | 0.39 | 0.668 |
+| `TimesNet` | 0.923 ± 0.004 | 0.449 ± 0.072 | 0.956 ± 0.039 | **1.000 ± 0.000** | 0.995 ± 0.004 | 7.152 ± 2.375 | 0.955 ± 0.012 | 0.561 ± 0.013 | 9.500 | 0.1091 | 0.2039 | 0.77 | 0.037 |
+| `VMD+CatBoost` | 0.899 ± 0.010 | 0.418 ± 0.026 | **0.989 ± 0.009** | 0.998 ± 0.002 | 0.988 ± 0.002 | 6.344 ± 1.320 | 0.946 ± 0.012 | 0.469 ± 0.014 | 10.250 | **0.0667** | 0.1839 | 9.81 | 22.871 |
+| `LearnableFilter+LightGBM` | 0.869 ± 0.007 | 0.473 ± 0.038 | 0.960 ± 0.005 | **1.000 ± 0.000** | 0.960 ± 0.002 | **3.896 ± 0.680** | 0.891 ± 0.003 | 0.223 ± 0.008 | 10.500 | 0.1060 | 0.2550 | 0.41 | 0.030 |
+| `ModernTCN` | 0.927 ± 0.002 | 0.439 ± 0.037 | 0.971 ± 0.023 | **1.000 ± 0.000** | 0.920 ± 0.030 | 6.436 ± 1.511 | 0.925 ± 0.005 | 0.460 ± 0.012 | 10.562 | 0.1110 | 0.2298 | 6.82 | 0.412 |
+| `EMD+XGBoost` | 0.751 ± 0.008 | 0.515 ± 0.043 | 0.953 ± 0.018 | 0.920 ± 0.029 | 0.983 ± 0.022 | 4.685 ± 0.256 | 0.808 ± 0.022 | 0.247 ± 0.008 | 11.125 | 0.1466 | 0.2840 | 5.64 | 15.026 |
+| `iTransformer` | 0.919 ± 0.012 | 0.498 ± 0.029 | 0.687 ± 0.036 | 0.652 ± 0.080 | 0.998 ± 0.002 | 8.332 ± 2.253 | 0.724 ± 0.009 | 0.624 ± 0.021 | 12.250 | 0.2261 | 0.3979 | 0.83 | 0.014 |
+| `LearnableFilter+MLP` | 0.732 ± 0.014 | 0.525 ± 0.067 | 0.916 ± 0.026 | **1.000 ± 0.000** | 0.506 ± 0.036 | 17.525 ± 0.745 | 0.602 ± 0.039 | 0.157 ± 0.027 | 14.125 | 0.0876 | 0.2782 | 0.39 | 0.011 |
 
 - **Statistical Test:** Friedman $\chi^2 = 28.40$, $p = 0.0283$, Nemenyi critical difference $\mathrm{CD}_{0.05} = 8.56$ ($N=8$ datasets, $k=17$ models). `AdaSigBoost` places #1 in average rank (`5.125`), achieves the lowest mean Brier score (`0.1717`), trains `3.2x` faster than `InceptionTime` (`9.86s` vs `31.52s`), and runs `5.7x` faster at inference than `VMD+CatBoost` (`3.99` vs `22.87 ms/ex`).
 - **Tradeoffs & Limitations:** On `ECG5000`, `FordA`, and `InsectWingbeatSound`, `MultiRocket` / `InceptionTime` / raw GBDTs retain a slight accuracy edge or sub-millisecond inference throughput. `AdaSigBoost` gains the largest margin on non-stationary spectral/regression regimes (`etth1_energy`, `cwru_bearing`, `FordA` vs tabular GBDTs) and probability calibration (`ECE = 0.0824` vs `MultiRocket+Ridge = 0.2711`).
@@ -105,13 +105,13 @@ All 7 models tuned with equal Optuna wall-clock time (`3.5s` per fold) across 5 
 
 | Model | `ECG5000` (Acc $\uparrow$) | `eeg_eyestate` (AUROC $\uparrow$) | `cwru_bearing` (Acc $\uparrow$) | `etth1_energy` (MAE $\downarrow$) | `FordA` (AUROC $\uparrow$) | Avg Rank $\downarrow$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **AdaSigBoost** | 0.932 | 0.578 | 0.912 | **4.430** | 0.949 | **2.80** |
-| `DWT+LightGBM` | 0.887 | **0.601** | **1.000** | 5.081 | 0.910 | 3.50 |
-| `MultiRocket+Ridge` | **0.940** | 0.479 | **1.000** | 6.643 | 0.927 | 3.70 |
-| `InceptionTime` | 0.923 | 0.489 | **1.000** | 13.688 | **0.980** | 3.90 |
-| `LightGBM` | 0.937 | 0.517 | 0.892 | 4.980 | 0.701 | 4.20 |
-| `VMD+CatBoost` | 0.897 | 0.393 | 0.997 | 6.591 | 0.948 | 4.80 |
-| `1D-ResNet` | 0.881 | 0.516 | **1.000** | 8.283 | 0.897 | 5.10 |
+| **AdaSigBoost** | 0.932 ± 0.007 | 0.578 ± 0.047 | 0.912 ± 0.088 | **4.430 ± 0.589** | 0.949 ± 0.010 | **2.80** |
+| `DWT+LightGBM` | 0.887 ± 0.010 | **0.601 ± 0.058** | **1.000 ± 0.000** | 5.081 ± 0.788 | 0.910 ± 0.012 | 3.50 |
+| `MultiRocket+Ridge` | **0.940 ± 0.000** | 0.479 ± 0.020 | **1.000 ± 0.000** | 6.643 ± 1.316 | 0.927 ± 0.007 | 3.70 |
+| `InceptionTime` | 0.923 ± 0.010 | 0.489 ± 0.119 | **1.000 ± 0.000** | 13.688 ± 14.352 | **0.980 ± 0.001** | 3.90 |
+| `LightGBM` | 0.937 ± 0.005 | 0.517 ± 0.061 | 0.892 ± 0.106 | 4.980 ± 1.995 | 0.701 ± 0.028 | 4.20 |
+| `VMD+CatBoost` | 0.897 ± 0.012 | 0.393 ± 0.031 | 0.997 ± 0.003 | 6.591 ± 1.620 | 0.948 ± 0.014 | 4.80 |
+| `1D-ResNet` | 0.881 ± 0.022 | 0.516 ± 0.069 | **1.000 ± 0.000** | 8.283 ± 0.685 | 0.897 ± 0.089 | 5.10 |
 
 ---
 
@@ -151,18 +151,17 @@ Trained clean, evaluated under unseen $1/f$ pink noise, $1/f^2$ Brownian drift, 
 
 | Variant | `+20 dB` RMSE $\downarrow$ | `+20 dB` $R^2$ $\uparrow$ | `+5 dB` RMSE $\downarrow$ | `+5 dB` $R^2$ $\uparrow$ | Active Modes (`+20 dB`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Full AdaSigBoost** | 0.630 | 0.933 | 1.560 | 0.587 | 6.20 |
-| `ABL-1` (Open-Loop Freeze) | 1.289 | 0.718 | 2.126 | 0.231 | 7.93 |
-| `ABL-2` (Uniform Mode Weights) | 0.851 | 0.877 | 1.609 | 0.559 | 8.00 |
-| `ABL-3` (Global Shared Tree) | 0.643 | 0.929 | **1.554** | **0.589** | 8.00 |
-| `ABL-4` (No Sparsity $\lambda_1 = 0$) | 0.637 | 0.931 | 1.594 | 0.568 | 8.00 |
-| `ABL-5` (No Orthogonality $\alpha_1 = 0$) | **0.623** | **0.934** | 1.586 | 0.573 | 6.45 |
-| `ABL-6` (In-Sample Residuals) | 0.635 | 0.931 | 1.567 | 0.582 | 6.07 |
-| `ABL-7` (Energy-Only Block 1) | 0.693 | 0.918 | 1.639 | 0.543 | 6.39 |
+| **Full AdaSigBoost** | **0.618 ± 0.010** | **0.935** | 1.575 ± 0.049 | 0.578 | 6.30 |
+| `ABL-1` (Open-Loop Freeze) | 1.284 ± 0.048 | 0.720 | 2.114 ± 0.007 | 0.240 | 7.91 |
+| `ABL-2` (Uniform Mode Weights) | 0.855 ± 0.022 | 0.876 | 1.611 ± 0.009 | 0.559 | 8.00 |
+| `ABL-3` (Global Shared Tree) | 0.648 ± 0.043 | 0.928 | 1.551 ± 0.019 | 0.591 | 8.00 |
+| `ABL-4` (No Sparsity $\lambda_1 = 0$) | 0.627 ± 0.020 | 0.933 | 1.593 ± 0.016 | 0.569 | 8.00 |
+| `ABL-5` (No Orthogonality $\alpha_1 = 0$) | 0.623 ± 0.005 | 0.934 | 1.560 ± 0.002 | 0.587 | 6.34 |
+| `ABL-6` (In-Sample Residuals) | 0.631 ± 0.001 | 0.932 | **1.548 ± 0.022** | **0.592** | 6.14 |
+| `ABL-7` (Energy-Only Block 1) | 0.671 ± 0.021 | 0.923 | 1.650 ± 0.050 | 0.537 | 6.30 |
 
-- Freezing the closed-loop filterbank (`ABL-1`) nearly doubles error at `+20 dB` (`0.630 -> 1.289`) and collapses `+5 dB` $R^2$ (`0.587 -> 0.231`).
-- Dropping adaptive mode weights (`ABL-2`) hurts `+20 dB` RMSE by `+35%` (`0.630 -> 0.851`).
-- Group sparsity (`ABL-4`, $\lambda_1 > 0$) prunes `8.0 -> 6.2` active modes with lower RMSE (`0.630` vs `0.637` at `+20 dB`, `1.560` vs `1.594` at `+5 dB`).
+- **Closed-Loop & Mode-Weight Necessity:** Freezing Block 1 open-loop (`ABL-1`) more than doubles `+20 dB` RMSE (`0.618 -> 1.284`) and collapses `+5 dB` $R^2$ (`0.578 -> 0.240`). Dropping Block 3 weights (`ABL-2`) degrades `+20 dB` RMSE by `+38%` (`0.618 -> 0.855`).
+- **Orthogonality & Shared-Tree Regime Tradeoff:** At `+20 dB`, **Full AdaSigBoost** (`\alpha_1=0.05`, per-mode trees) strictly outperforms every ablation, improving over `ABL-5` (`0.618` vs `0.623` RMSE) and `ABL-3` (`0.618` vs `0.648` RMSE) while pruning `8.0 -> 6.3` active modes. Under heavy `+5 dB` colored noise, all 8 modes share broad spectral noise floors, so unconstrained (`ABL-5`, `1.560`) or shared-tree pooling (`ABL-3`, `1.551`) performs within ~1 SD (`0.015–0.024` RMSE) of Full AdaSigBoost (`1.575`).
 
 ---
 
@@ -170,7 +169,7 @@ Trained clean, evaluated under unseen $1/f$ pink noise, $1/f^2$ Brownian drift, 
 
 Measured via progressive mode deletion and insertion curves ([`results/cwru_case_study.json`](results/cwru_case_study.json), [`results/ecg_case_study.json`](results/ecg_case_study.json)):
 
-- **CWRU Bearing Fault Diagnosis (`cwru_bearing`):** `1.000` load-disjoint accuracy; Mode Deletion AUC = `0.7486`; Mode Insertion AUC = `0.9235`; physical harmonic localization error = `329.90 Hz`; learned atom weights: `gabor = 0.535`, `trend = 0.426`, `rational = 0.040`.
+- **CWRU Bearing Fault Diagnosis (`cwru_bearing`, $f_s = 12\text{ kHz}$):** `1.000` load-disjoint accuracy; Mode Deletion AUC = `0.7486`; Mode Insertion AUC = `0.9235`; learned atom weights: `gabor = 0.535`, `trend = 0.426`, `rational = 0.040`. Against the 4 target fault/carrier bands `[107.4, 162.2, 2800.0, 3500.0] Hz`, Mode 0 (`220.6 Hz`) locks within `5.8 Hz` of the `2×BPFO` harmonic (`214.8 Hz`) while Modes 1–3 (`1868.7–2576.0 Hz`) track the `2.5–2.8 kHz` bearing housing structural resonance band; the `329.90 Hz` mean nearest-band error (`5.5%` of the `6,000 Hz` Nyquist band) is driven by the `3500.0 Hz` upper carrier reference (`|2576.0 - 3500.0| = 924.0 Hz`).
 - **ECG5000 Arrhythmia (`ECG5000`):** `0.9267` test accuracy; Mode Deletion AUC = `0.8336`; Mode Insertion AUC = `0.8875`; learned atom weights: `gabor = 0.673`, `trend = 0.165`, `rational = 0.162`.
 
 ---

@@ -4,13 +4,13 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "adasigboost"
-version = "0.1.0"
+version = "0.1.2"
 description = "AdaSigBoost: Task-Driven Adaptive Signal Decomposition with Joint Second-Order Gradient Boosting"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [
-    { name = "AdaSigBoost Authors" },
+    { name = "Vishal Chandel", email = "chandelvishal445@gmail.com" },
 ]
 keywords = [
     "gradient-boosting",

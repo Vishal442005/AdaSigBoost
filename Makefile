@@ -1,8 +1,8 @@
-PYTHON ?= /home/jarvis/.venvs/adasigboost/bin/python
-PIP ?= /home/jarvis/.venvs/adasigboost/bin/pip
+PYTHON ?= python3
+PIP ?= pip
 PYTEST ?= PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest
-RUFF ?= /home/jarvis/.venvs/adasigboost/bin/ruff
-MYPY ?= /home/jarvis/.venvs/adasigboost/bin/mypy
+RUFF ?= ruff
+MYPY ?= mypy
 
 .PHONY: help build test lint typecheck theory clean
 
